@@ -50,16 +50,20 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     ['label' => 'generos', 'url' => ['/genero/index']],
                     ['label' => 'actores', 'url' => ['/actor/index']],
                     ['label' => 'directores', 'url' => ['/director/index']],
+                    ( !Yii::$app->user->isGuest && Yii::$app->user->identity->role === 'admin') ? ['label' => 'Usuarios', 'url' => ['/user/index']] : '',
+    
                  
                 ],
             
             ],
+            Yii::$app->user->isGuest ? '': ['label' => 'cambiar contraseña', 'url' => ['/user/change-password']],
+            
             Yii::$app->user->isGuest
                 ? ['label' => 'Login', 'url' => ['/site/login']]
                 : '<li class="nav-item">'
                     . Html::beginForm(['/site/logout'])
                     . Html::submitButton(
-                        'Logout (' . Yii::$app->user->identity->username . ')',
+                        'Logout (' . Yii::$app->user->identity->apellido .' ' . Yii::$app->user->identity->nombre . ')' .  Yii::$app->user->identity->role,
                         ['class' => 'nav-link btn btn-link logout']
                     )
                     . Html::endForm()

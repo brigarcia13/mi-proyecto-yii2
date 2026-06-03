@@ -35,11 +35,24 @@ $this->params['breadcrumbs'][] = $this->title;
             'apellido',
             'fecha_nacimiento',
             [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, Director $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'iddirector' => $model->iddirector]);
-                 }
-            ],
+    'class' => ActionColumn::className(),
+
+    'visibleButtons' => [
+
+        'update' => function ($model, $key, $index) {
+            return Yii::$app->user->identity->role == 'admin';
+        },
+
+        'delete' => function ($model, $key, $index) {
+            return Yii::$app->user->identity->role == 'admin';
+        },
+
+    ],
+
+    'urlCreator' => function ($action, Director $model, $key, $index, $column) {
+        return Url::toRoute([$action, 'iddirector' => $model->iddirector]);
+    }
+],
         ],
     ]); ?>
 

@@ -1,5 +1,5 @@
 <?php
-use Yii;
+
 use app\models\Pelicula;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -25,9 +25,12 @@ $this->params['breadcrumbs'][] = $this->title;
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
 
     <?= GridView::widget([
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'columns' => [
+    'dataProvider' => $dataProvider,
+    'filterModel' => $searchModel,
+    'tableOptions' => [
+        'class' => 'table table-striped table-hover table-bordered'
+    ],
+    'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
             //'idpelicula',
@@ -47,11 +50,24 @@ $this->params['breadcrumbs'][] = $this->title;
             //'anio',
             //'fk_iddirector',
             [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, Pelicula $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'idpelicula' => $model->idpelicula]);
-                 }
-            ],
+    'class' => ActionColumn::className(),
+
+    'visibleButtons' => [
+
+        'update' => function ($model, $key, $index) {
+            return Yii::$app->user->identity->role == 'admin';
+        },
+
+        'delete' => function ($model, $key, $index) {
+            return Yii::$app->user->identity->role == 'admin';
+        },
+
+    ],
+
+    'urlCreator' => function ($action, Pelicula $model, $key, $index, $column) {
+        return Url::toRoute([$action, 'idpelicula' => $model->idpelicula]);
+    }
+],
         ],
     ]); ?>
 

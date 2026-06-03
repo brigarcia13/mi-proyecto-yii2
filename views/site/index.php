@@ -1,54 +1,186 @@
 <?php
 
-/** @var yii\web\View $this */
+use yii\helpers\Url;
 
-$this->title = 'My Yii Application';
+$this->title = 'One Piece Movie Site';
 ?>
-<div class="site-index">
 
-    <div class="jumbotron text-center bg-transparent mt-5 mb-5">
-        <h1 class="display-4">Congratulations!</h1>
-        <h3 class="text-danger">hola es mi primera pagina<h3>
+<div class="container mt-4">
 
-        <p class="lead">You have successfully created your Yii-powered application.</p>
+    <!-- BANNER -->
+    <div class="mb-5 rounded overflow-hidden shadow-lg"
+         style="
+            background:
+            linear-gradient(
+                rgba(0,0,0,.65),
+                rgba(0,0,0,.65)
+            ),
+            url('https://images.alphacoders.com/606/606263.jpg');
 
-        <p><a class="btn btn-lg btn-success" href="https://www.yiiframework.com">Get started with Yii</a></p>
+            background-size:cover;
+            background-position:center;
+            min-height:320px;
+         ">
+
+        <div class="d-flex flex-column justify-content-center align-items-center text-center text-white"
+             style="min-height:320px;">
+
+            <h1 class="display-3 fw-bold">
+                One Piece Movie Site
+            </h1>
+
+            <p class="lead">
+                Sistema de Gestión de Películas
+            </p>
+
+            <?php if (!Yii::$app->user->isGuest): ?>
+                <div class="mt-3">
+                    <h4>
+                        Bienvenido, <?= Yii::$app->user->identity->username ?>
+                    </h4>
+                </div>
+            <?php endif; ?>
+
+        </div>
+
     </div>
 
-    <div class="body-content">
+    <!-- ESTADÍSTICAS -->
+    <div class="row mb-5">
 
-        <div class="row">
-            <div class="col-lg-4 mb-3">
-                <h2>Heading</h2>
-
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/doc/">Yii Documentation &raquo;</a></p>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow text-center h-100 border-0">
+                <div class="card-body">
+                    <h2 class="fw-bold text-danger">
+                        <?= \app\models\Pelicula::find()->count() ?>
+                    </h2>
+                    <h5>Películas</h5>
+                </div>
             </div>
-            <div class="col-lg-4 mb-3">
-                <h2>Heading</h2>
+        </div>
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
-
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/forum/">Yii Forum &raquo;</a></p>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow text-center h-100 border-0">
+                <div class="card-body">
+                    <h2 class="fw-bold text-danger">
+                        <?= \app\models\Actor::find()->count() ?>
+                    </h2>
+                    <h5>Actores</h5>
+                </div>
             </div>
-            <div class="col-lg-4">
-                <h2>Heading</h2>
+        </div>
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow text-center h-100 border-0">
+                <div class="card-body">
+                    <h2 class="fw-bold text-danger">
+                        <?= \app\models\Director::find()->count() ?>
+                    </h2>
+                    <h5>Directores</h5>
+                </div>
+            </div>
+        </div>
 
-                <p><a class="btn btn-outline-secondary" href="https://www.yiiframework.com/extensions/">Yii Extensions &raquo;</a></p>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow text-center h-100 border-0">
+                <div class="card-body">
+                    <h2 class="fw-bold text-danger">
+                        <?= \app\models\Genero::find()->count() ?>
+                    </h2>
+                    <h5>Géneros</h5>
+                </div>
             </div>
         </div>
 
     </div>
+
+    <!-- MÓDULOS -->
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow h-100 border-0">
+                <div class="card-body text-center">
+
+                    <h4 class="fw-bold">Películas</h4>
+
+                    <p>
+                        Gestiona todas las películas registradas.
+                    </p>
+
+                    <a href="<?= Url::to(['pelicula/index']) ?>"
+                       class="btn btn-danger">
+
+                        Gestionar
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow h-100 border-0">
+                <div class="card-body text-center">
+
+                    <h4 class="fw-bold">Actores</h4>
+
+                    <p>
+                        Consulta y administra los actores.
+                    </p>
+
+                    <a href="<?= Url::to(['actor/index']) ?>"
+                       class="btn btn-danger">
+
+                        Gestionar
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow h-100 border-0">
+                <div class="card-body text-center">
+
+                    <h4 class="fw-bold">Directores</h4>
+
+                    <p>
+                        Administra los directores registrados.
+                    </p>
+
+                    <a href="<?= Url::to(['director/index']) ?>"
+                       class="btn btn-danger">
+
+                        Gestionar
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow h-100 border-0">
+                <div class="card-body text-center">
+
+                    <h4 class="fw-bold">Géneros</h4>
+
+                    <p>
+                        Organiza las categorías de películas.
+                    </p>
+
+                    <a href="<?= Url::to(['genero/index']) ?>"
+                       class="btn btn-danger">
+
+                        Gestionar
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </div>
