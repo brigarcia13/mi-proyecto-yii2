@@ -40,8 +40,20 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         'options' => ['class' => 'navbar-nav'],
         'items' => [
             ['label' => 'Home', 'url' => ['/site/index']],
-            ['label' => 'About', 'url' => ['/site/about']],
-            ['label' => 'Contact', 'url' => ['/site/contact']],
+           // ['label' => 'About', 'url' => ['/site/about']],
+            //['label' => 'Contact', 'url' => ['/site/contact']],
+            //['label' => 'actores', 'url' => ['/actor/index']],
+            [
+                'label' => 'Gestionar peliculas',
+                'items' =>  [
+                    ['label' => 'peliculas', 'url' => ['/pelicula/index']],
+                    ['label' => 'generos', 'url' => ['/genero/index']],
+                    ['label' => 'actores', 'url' => ['/actor/index']],
+                    ['label' => 'directores', 'url' => ['/director/index']],
+                 
+                ],
+            
+            ],
             Yii::$app->user->isGuest
                 ? ['label' => 'Login', 'url' => ['/site/login']]
                 : '<li class="nav-item">'

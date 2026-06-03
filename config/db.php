@@ -2,9 +2,9 @@
 
 return [
     'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=localhost;dbname=yii2basic',
-    'username' => 'root',
-    'password' => '',
+    'dsn' => 'mysql:host=192.168.100.179;port=3306;dbname=miapp',
+    'username' => 'remote_briust',
+    'password' => '1234567890',
     'charset' => 'utf8',
 
     // Schema cache options (for production environment)

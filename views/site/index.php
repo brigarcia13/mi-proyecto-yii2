@@ -8,6 +8,7 @@ $this->title = 'My Yii Application';
 
     <div class="jumbotron text-center bg-transparent mt-5 mb-5">
         <h1 class="display-4">Congratulations!</h1>
+        <h3 class="text-danger">hola es mi primera pagina<h3>
 
         <p class="lead">You have successfully created your Yii-powered application.</p>
 
